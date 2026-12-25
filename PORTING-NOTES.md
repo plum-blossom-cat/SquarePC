@@ -160,3 +160,9 @@ Measured on this PC. Empty profile: first frame 7.2 s before, 3.2 s with the fir
 - Order for a release: version in tools/launcher/res.rc and README, sync.py, `windowsApp`, build_launcher.py, build_startcache.py, zip dist/Square, then start an unzipped copy.
 - square.aot is only accepted while the jars and `runtime/lib/modules` keep their dates. build_startcache.py gives them one date, and Square.exe puts it back after unzipping (launcher.c, FILES_DATE; change both together).
 - desktop/local.gradle.kts (ignored by git) holds this PC's own Gradle tasks.
+
+## The docked player stopped following the song (2.14.1, fixed in 2.14.1.1)
+- After the first song, the docked player's title, length, queue and spinner stayed that song's. The window composes the player outside SquareApp, through a lambda that keeps its identity, and was only told of a new song because the song's colour, eased in, composed everything again; upstream's f6e3119 and 42956d8 stopped that. `NowPlayingSheet` now takes a `version`, a new object from SquareApp each time (tools/sync.py), and reads it where the player is drawn.
+- After an upstream update, play one song, then another, press next and pause, and look at the docked player. `playerCheck` does not see this: it has no window.
+- Screenshots (docs/screenshots) come from YouTube Music on an empty profile (APPDATA and LOCALAPPDATA pointed at a new folder), so nobody's library is in them.
+- Fourth number of a version: a fix of the Windows version alone.

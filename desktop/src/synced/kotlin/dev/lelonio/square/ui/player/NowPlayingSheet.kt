@@ -31,12 +31,23 @@ fun NowPlayingSheet(
     progress: Animatable<Float, *>,
     background: @Composable () -> Unit,
     expandedContent: @Composable () -> Unit,
+    /**
+     * A new object each time SquareApp is composed (tools/sync.py passes it).
+     *
+     * The two lambdas above keep their identity when what they captured changes, so
+     * nothing here ran again for a new song, and the window, which draws the player in
+     * a composition of its own, was not told either: the title, the length and the
+     * queue stayed the first song's. Until 2.13 the song's colour being eased in had
+     * all of it composed again anyway, which hid this.
+     */
+    version: Any? = null,
 ) {
     // What is around this call — theme, ink, the player's glass — goes with
     // the player to where the window draws it.
     val locals by rememberUpdatedState(currentCompositionLocalContext)
     val backgroundNow by rememberUpdatedState(background)
     val contentNow by rememberUpdatedState(expandedContent)
+    val versionNow = rememberUpdatedState(version)
     val player = remember {
         @Composable {
             // Except the configuration: the window gives the player its own,
@@ -70,7 +81,7 @@ fun NowPlayingSheet(
                                 )
                             },
                     ) {
-                        backgroundNow()
+                        Fresh(versionNow) { backgroundNow() }
                         // The window's film (Main.kt WindowGround), so a light cover's
                         // player is no brighter than the window it is docked in.
                         Box(Modifier.fillMaxSize().background(dev.lelonio.square.desktop.windowFilm()))
@@ -81,7 +92,7 @@ fun NowPlayingSheet(
                         LocalGlassFrozen provides { false },
                         LocalGlassHeldWhileMoving provides { false },
                     ) {
-                        contentNow()
+                        Fresh(versionNow) { contentNow() }
                     }
                 }
                 }
@@ -97,6 +108,13 @@ fun NowPlayingSheet(
             }
         }
     }
+}
+
+/** Composes [content] again whenever [version] is another one. */
+@Composable
+private inline fun Fresh(version: androidx.compose.runtime.State<Any?>, content: @Composable () -> Unit) {
+    version.value
+    content()
 }
 
 /**

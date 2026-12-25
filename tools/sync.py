@@ -280,6 +280,9 @@ PATCHES = {
         (r"(?m)^(import androidx\.compose\.foundation\.layout\.widthIn)$", r"\1\nimport androidx.compose.foundation.layout.wrapContentWidth"),
         # Windows: the places live in the floating glass sidebar (desktop/DesktopShell.kt),
         # so the phone's floating tab bar is not drawn, nor the room kept for it.
+        # The docked player is composed by the window: told of every new song. See the
+        # desktop NowPlayingSheet.
+        (r"(?m)^( +)NowPlayingSheet\(\n( +)progress = expand,", r"\1NowPlayingSheet(\n\2version = Any(),\n\2progress = expand,"),
         (r"(?m)^(\s*)FloatingTabBar\(", r"\1if (!dev.lelonio.square.desktop.DesktopShell.active) FloatingTabBar("),
         (r"bottom = barHeight \+ if \(playback\.hasItem\) MiniPlayerHeight else 0\.dp,",
          r"bottom = if (dev.lelonio.square.desktop.DesktopShell.active) 24.dp else barHeight + if (playback.hasItem) MiniPlayerHeight else 0.dp,"),

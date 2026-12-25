@@ -11,11 +11,17 @@ supported by Square's authors, so please report problems with the Windows versio
 
 If you like Square, support its author on [Ko-fi](https://ko-fi.com/lelonio).
 
-Current version: **2.14.1**, from Square [`d4a6243`](https://github.com/Lelonio/Square/commit/d4a6243).
+![An artist's page, with the player docked beside it](docs/screenshots/artist.jpg)
+
+| Album | Lyrics, word by word | Effects |
+| --- | --- | --- |
+| ![An album](docs/screenshots/album.jpg) | ![Synced lyrics](docs/screenshots/lyrics.jpg) | ![The effects view](docs/screenshots/effects.jpg) |
+
+Current version: **2.14.1.1**, from Square 2.14.1, [`d4a6243`](https://github.com/Lelonio/Square/commit/d4a6243).
 
 ## Install
 
-1. Download `SquarePC-2.14.1-windows-x64.zip` from [Releases](../../releases/latest).
+1. Download `SquarePC-2.14.1.1-windows-x64.zip` from [Releases](../../releases/latest).
 2. Unzip it anywhere, whole: `Square.exe` needs the folders beside it.
 3. Run `Square.exe`. Nothing else has to be installed.
 
@@ -102,6 +108,8 @@ Every bundled library is in [THIRD-PARTY.md](THIRD-PARTY.md), and the licence te
 If something is missing or wrong, please open an issue.
 
 The Windows port was written with the help of [Claude Code](https://claude.com/claude-code).
+
+Artist pictures, album covers and lyrics in the screenshots belong to their owners.
 
 ## Disclaimer
 

@@ -3738,6 +3738,7 @@ fun SquareApp(
                 if (playback.hasItem && chrome > 0.01f) {
                     Box(Modifier.fillMaxSize().graphicsLayer { alpha = chrome.coerceIn(0f, 1f) }) {
                     NowPlayingSheet(
+                        version = Any(),
                         progress = expand,
                         background = {
                           if (dev.lelonio.square.ui.perf.FrameRate.diag == "bgsolid") {
