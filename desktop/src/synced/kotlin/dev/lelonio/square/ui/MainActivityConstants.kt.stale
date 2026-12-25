@@ -1,0 +1,20 @@
+// Constants of dev/lelonio/square/ui/MainActivity.kt, which the desktop build leaves out.
+package dev.lelonio.square.ui
+
+const val EXTRA_CONTEXT_URI = "dev.lelonio.square.CONTEXT_URI"
+const val EXTRA_CONTEXT_ORDERED = "dev.lelonio.square.CONTEXT_ORDERED"
+const val EXTRA_PLAY_NEXT = "dev.lelonio.square.PLAY_NEXT"
+const val EXTRA_CONTEXT_LABEL = "dev.lelonio.square.CONTEXT_LABEL"
+const val EXTRA_ARTIST_URI = "dev.lelonio.square.ARTIST_URI"
+const val EXTRA_ALBUM_URI = "dev.lelonio.square.ALBUM_URI"
+const val EXTRA_EXPLICIT = "dev.lelonio.square.EXPLICIT"
+const val EXTRA_ARTIST_NAMES = "dev.lelonio.square.ARTIST_NAMES"
+const val EXTRA_ARTIST_URIS = "dev.lelonio.square.ARTIST_URIS"
+data class LinkRequest(
+    val uri: String,
+    val n: Int,
+    val name: String = "",
+    val artworkUrl: String? = null,
+    /** A playlist of the current source, from the widget, rather than a Spotify link. */
+    val fromWidget: Boolean = false,
+)

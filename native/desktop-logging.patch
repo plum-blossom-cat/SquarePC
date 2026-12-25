@@ -1,0 +1,37 @@
+--- /tmp/lib.orig.rs	2026-12-10 13:04:32.256858207 +0000
++++ native/src/lib.rs	2026-12-10 13:03:14.225392778 +0000
+@@ -26,6 +26,12 @@
+ /// crate may touch audio before this has run.
+ #[no_mangle]
+ pub extern "system" fn JNI_OnLoad(vm: JavaVM, _reserved: *mut c_void) -> jint {
++    // Desktop: to stderr, which the app's log also takes in.
++    #[cfg(not(target_os = "android"))]
++    {
++        let _ = log::set_logger(&desktop_log::LOGGER);
++        log::set_max_level(log::LevelFilter::Info);
++    }
+     #[cfg(target_os = "android")]
+     {
+         android_logger::init_once(
+@@ -52,3 +58,21 @@
+     engine::store_java_vm(vm);
+     JNI_VERSION_1_6
+ }
++
++#[cfg(not(target_os = "android"))]
++mod desktop_log {
++    pub struct Stderr;
++    pub static LOGGER: Stderr = Stderr;
++    impl log::Log for Stderr {
++        fn enabled(&self, m: &log::Metadata) -> bool {
++            m.level() <= log::Level::Info && !m.target().starts_with("symphonia")
++                || m.level() <= log::Level::Error
++        }
++        fn log(&self, r: &log::Record) {
++            if self.enabled(r.metadata()) {
++                eprintln!("{} squarecore/{}: {}", r.level(), r.target(), r.args());
++            }
++        }
++        fn flush(&self) {}
++    }
++}

@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+dist/
+__pycache__/
+*.log
+*.bak*
+request.txt
+# This PC's own
+local.gradle.kts
+local.properties
+loop.cmd
+watch.cmd
+step1.cmd
