@@ -13,9 +13,11 @@ If you like Square, support its author on [Ko-fi](https://ko-fi.com/lelonio).
 
 ![An artist's page, with the player docked beside it](docs/screenshots/artist.jpg)
 
-| Album | Lyrics, word by word | Effects |
-| --- | --- | --- |
-| ![An album](docs/screenshots/album.jpg) | ![Synced lyrics](docs/screenshots/lyrics.jpg) | ![The effects view](docs/screenshots/effects.jpg) |
+| Home, on YouTube Music | An album |
+| --- | --- |
+| ![The home page on YouTube Music](docs/screenshots/home.jpg) | ![An album](docs/screenshots/album.jpg) |
+| **Lyrics, word by word** | **Effects** |
+| ![Synced lyrics](docs/screenshots/lyrics.jpg) | ![The effects view](docs/screenshots/effects.jpg) |
 
 Current version: **2.14.1.1**, from Square 2.14.1, [`d4a6243`](https://github.com/Lelonio/Square/commit/d4a6243).
 
